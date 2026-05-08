@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "windsurf.fullname" . }}-config
+  labels:
+    {{- include "windsurf.labels" . | nindent 4 }}
+data:
+  NODE_ENV: "production"
+  RABBITMQ_URL: {{ .Values.rabbitmq.url | quote }}
+  AMQP_EVENT_EXCHANGE: {{ .Values.rabbitmq.eventExchange | quote }}
+  DB_USERNAME: {{ .Values.database.username | quote }}
+  TYPEORM_SYNC: {{ .Values.database.sync | quote }}
+  AWS_REGION: {{ .Values.aws.region | quote }}
+  AWS_EXPORT_BUCKET: {{ .Values.aws.exportBucket | quote }}
+  SOAP_ERP_WSDL_URL: {{ .Values.soap.erpWsdlUrl | quote }}

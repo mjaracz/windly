@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.corepack/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.terraform/
+terraform.tfstate*

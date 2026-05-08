@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Windsurfing Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create catalog item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/catalog/items",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"name\": \"Freeride board 145L\",\n  \"description\": \"Stable freeride board for intermediate windsurfers.\",\n  \"category\": \"board\",\n  \"purchasePriceCents\": 489900,\n  \"rentalPricePerDayCents\": 17900,\n  \"currency\": \"PLN\",\n  \"rentable\": true,\n  \"purchasable\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Adjust stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/inventory/stock",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"availableUnits\": 6\n}"
+        }
+      }
+    },
+    {
+      "name": "Place order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerEmail\": \"ada@example.com\",\n  \"lines\": [\n    {\n      \"productId\": \"BOARD-FREERIDE-145\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Create rental",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/rentals",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"quantity\": 1,\n  \"startsOn\": \"2026-06-03\",\n  \"endsOn\": \"2026-06-10\",\n  \"customerEmail\": \"ada@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Authorize payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/authorizations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"replace-with-order-id\",\n  \"amountCents\": 489900,\n  \"currency\": \"PLN\",\n  \"paymentToken\": \"tok_portfolio_success\"\n}"
+        }
+      }
+    }
+  ]
+}

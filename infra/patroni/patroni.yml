@@ -1,0 +1,39 @@
+scope: windsurf-postgres
+namespace: /service/
+name: postgres-1
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: postgres-1:8008
+
+etcd3:
+  hosts: etcd-1:2379,etcd-2:2379,etcd-3:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      parameters:
+        max_connections: 200
+        shared_buffers: 256MB
+        wal_level: replica
+        hot_standby: "on"
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: postgres-1:5432
+  data_dir: /var/lib/postgresql/data
+  authentication:
+    superuser:
+      username: postgres
+      password: change-me
+    replication:
+      username: replicator
+      password: change-me

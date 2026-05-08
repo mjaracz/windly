@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: windsurf-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/example/productiv-windsurfing-platform.git
+    targetRevision: main
+    path: deploy/helm/windsurf-platform
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: windsurf-platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

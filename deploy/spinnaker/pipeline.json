@@ -1,0 +1,30 @@
+{
+  "application": "windsurf-platform",
+  "name": "Build and deploy to EKS",
+  "stages": [
+    {
+      "name": "Bake Helm chart",
+      "type": "bakeManifest",
+      "templateRenderer": "HELM3",
+      "inputArtifacts": [],
+      "overrides": {
+        "image.tag": "${trigger['tag'] ?: 'latest'}"
+      }
+    },
+    {
+      "name": "Deploy to EKS",
+      "type": "deployManifest",
+      "account": "eks-prod",
+      "cloudProvider": "kubernetes",
+      "manifestArtifactId": "baked-windsurf-platform"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "docker",
+      "enabled": true,
+      "account": "github-container-registry",
+      "repository": "ghcr.io/example/productiv-windsurfing-platform"
+    }
+  ]
+}

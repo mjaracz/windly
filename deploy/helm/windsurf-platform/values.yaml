@@ -1,0 +1,75 @@
+image:
+  repository: ghcr.io/example/productiv-windsurfing-platform
+  tag: latest
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  annotations:
+    eks.amazonaws.com/role-arn: ""
+
+rabbitmq:
+  url: amqp://guest:guest@rabbitmq.default.svc.cluster.local:5672
+  eventExchange: windsurf.events
+
+apiGateway:
+  replicas: 2
+  port: 3000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+workers:
+  catalog-service:
+    appPath: catalog-service
+    replicas: 2
+    dbName: catalog
+    dbHost: catalog-rds.cluster.local
+  inventory-service:
+    appPath: inventory-service
+    replicas: 2
+    dbName: inventory
+    dbHost: inventory-rds.cluster.local
+  commerce-service:
+    appPath: commerce-service
+    replicas: 2
+    dbName: commerce
+    dbHost: commerce-rds.cluster.local
+  payment-service:
+    appPath: payment-service
+    replicas: 2
+    dbName: payments
+    dbHost: payments-rds.cluster.local
+  notification-service:
+    appPath: notification-service
+    replicas: 1
+    dbName: notifications
+    dbHost: notifications-rds.cluster.local
+  integration-service:
+    appPath: integration-service
+    replicas: 1
+    dbName: integrations
+    dbHost: integrations-rds.cluster.local
+
+database:
+  username: windsurf
+  passwordSecretName: windsurf-db
+  passwordSecretKey: password
+  sync: "false"
+
+aws:
+  region: eu-central-1
+  exportBucket: ""
+
+soap:
+  erpWsdlUrl: ""
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70

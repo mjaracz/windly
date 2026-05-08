@@ -1,0 +1,246 @@
+name: windsurfing-platform
+
+x-app-env: &app-env
+  NODE_ENV: development
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+  AMQP_EVENT_EXCHANGE: windsurf.events
+  DB_USERNAME: windsurf
+  DB_PASSWORD: windsurf
+  TYPEORM_SYNC: "true"
+  AWS_REGION: eu-central-1
+
+x-worker-depends: &worker-depends
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-catalog:
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: catalog
+    ports:
+      - "5441:5432"
+    volumes:
+      - ./infra/postgres/catalog-init.sql:/docker-entrypoint-initdb.d/001-catalog.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d catalog"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-inventory:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: inventory
+    ports:
+      - "5442:5432"
+    volumes:
+      - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d inventory"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-commerce:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: commerce
+    ports:
+      - "5443:5432"
+    volumes:
+      - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d commerce"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-payments:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: payments
+    ports:
+      - "5444:5432"
+    volumes:
+      - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d payments"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-notifications:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: notifications
+    ports:
+      - "5445:5432"
+    volumes:
+      - ./infra/postgres/notifications-init.sql:/docker-entrypoint-initdb.d/001-notifications.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d notifications"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-integrations:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: windsurf
+      POSTGRES_PASSWORD: windsurf
+      POSTGRES_DB: integrations
+    ports:
+      - "5446:5432"
+    volumes:
+      - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U windsurf -d integrations"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api-gateway:
+    build: .
+    command: ["node", "dist/apps/api-gateway/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: api-gateway
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      <<: *worker-depends
+
+  catalog-service:
+    build: .
+    command: ["node", "dist/apps/catalog-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: catalog-service
+      DB_HOST: postgres-catalog
+      DB_NAME: catalog
+    depends_on:
+      <<: *worker-depends
+      postgres-catalog:
+        condition: service_healthy
+
+  inventory-service:
+    build: .
+    command: ["node", "dist/apps/inventory-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: inventory-service
+      DB_HOST: postgres-inventory
+      DB_NAME: inventory
+    depends_on:
+      <<: *worker-depends
+      postgres-inventory:
+        condition: service_healthy
+
+  commerce-service:
+    build: .
+    command: ["node", "dist/apps/commerce-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: commerce-service
+      DB_HOST: postgres-commerce
+      DB_NAME: commerce
+    depends_on:
+      <<: *worker-depends
+      postgres-commerce:
+        condition: service_healthy
+
+  payment-service:
+    build: .
+    command: ["node", "dist/apps/payment-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: payment-service
+      DB_HOST: postgres-payments
+      DB_NAME: payments
+    depends_on:
+      <<: *worker-depends
+      postgres-payments:
+        condition: service_healthy
+
+  notification-service:
+    build: .
+    command: ["node", "dist/apps/notification-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: notification-service
+      DB_HOST: postgres-notifications
+      DB_NAME: notifications
+    depends_on:
+      <<: *worker-depends
+      postgres-notifications:
+        condition: service_healthy
+
+  integration-service:
+    build: .
+    command: ["node", "dist/apps/integration-service/src/main.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: integration-service
+      DB_HOST: postgres-integrations
+      DB_NAME: integrations
+      SOAP_ERP_WSDL_URL: ""
+      AWS_EXPORT_BUCKET: ""
+    depends_on:
+      <<: *worker-depends
+      postgres-integrations:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api-gateway
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    profiles: ["observability"]
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+  splunk:
+    image: splunk/splunk:9.4
+    profiles: ["observability"]
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_PASSWORD: Portfolio123!
+      SPLUNK_HEC_TOKEN: windsurf-hec-token
+    ports:
+      - "8000:8000"
+      - "8088:8088"
