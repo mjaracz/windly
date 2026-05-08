@@ -13,6 +13,9 @@ x-worker-depends: &worker-depends
   rabbitmq:
     condition: service_healthy
 
+x-app-restart: &app-restart
+  restart: unless-stopped
+
 services:
   rabbitmq:
     image: rabbitmq:3.13-management
@@ -122,6 +125,7 @@ services:
       retries: 10
 
   api-gateway:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/api-gateway/src/main.js"]
     environment:
@@ -132,8 +136,17 @@ services:
       - "3000:3000"
     depends_on:
       <<: *worker-depends
+      catalog-service:
+        condition: service_started
+      inventory-service:
+        condition: service_started
+      commerce-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
 
   catalog-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/catalog-service/src/main.js"]
     environment:
@@ -147,6 +160,7 @@ services:
         condition: service_healthy
 
   inventory-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/inventory-service/src/main.js"]
     environment:
@@ -160,6 +174,7 @@ services:
         condition: service_healthy
 
   commerce-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/commerce-service/src/main.js"]
     environment:
@@ -173,6 +188,7 @@ services:
         condition: service_healthy
 
   payment-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/payment-service/src/main.js"]
     environment:
@@ -186,6 +202,7 @@ services:
         condition: service_healthy
 
   notification-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/notification-service/src/main.js"]
     environment:
@@ -199,6 +216,7 @@ services:
         condition: service_healthy
 
   integration-service:
+    <<: *app-restart
     build: .
     command: ["node", "dist/apps/integration-service/src/main.js"]
     environment:
