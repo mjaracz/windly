@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "windsurf.fullname" . }}-api-gateway
+  name: {{ include "windly.fullname" . }}-api-gateway
   labels:
-    {{- include "windsurf.labels" . | nindent 4 }}
+    {{- include "windly.labels" . | nindent 4 }}
     app.kubernetes.io/component: api-gateway
 spec:
   replicas: {{ .Values.apiGateway.replicas }}
@@ -21,7 +21,7 @@ spec:
         prometheus.io/path: /metrics
         prometheus.io/port: {{ .Values.apiGateway.port | quote }}
     spec:
-      serviceAccountName: {{ include "windsurf.serviceAccountName" . }}
+      serviceAccountName: {{ include "windly.serviceAccountName" . }}
       containers:
         - name: api-gateway
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -32,7 +32,7 @@ spec:
               containerPort: {{ .Values.apiGateway.port }}
           envFrom:
             - configMapRef:
-                name: {{ include "windsurf.fullname" . }}-config
+                name: {{ include "windly.fullname" . }}-config
           env:
             - name: SERVICE_NAME
               value: api-gateway

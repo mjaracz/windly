@@ -2,22 +2,22 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 
 export class CreateCatalogItemDto {
-  @ApiProperty({ example: 'BOARD-FREERIDE-145' })
+  @ApiProperty({ example: 'ITEM-TRAIL-001' })
   @IsString()
   @IsNotEmpty()
   productId: string;
 
-  @ApiProperty({ example: 'Freeride board 145L' })
+  @ApiProperty({ example: 'Trail camera kit' })
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ example: 'Stable freeride board for intermediate windsurfers.' })
+  @ApiProperty({ example: 'Portable equipment kit for field teams and rental customers.' })
   @IsString()
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ example: 'board' })
+  @ApiProperty({ example: 'equipment' })
   @IsString()
   @IsNotEmpty()
   category: string;

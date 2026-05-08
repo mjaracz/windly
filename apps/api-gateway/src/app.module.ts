@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule } from '@nestjs/microservices';
-import { HealthController } from '@windsurf/common/http/health.controller';
-import { MetricsController } from '@windsurf/common/http/metrics.controller';
+import { HealthController } from '@windly/common/http/health.controller';
+import { MetricsController } from '@windly/common/http/metrics.controller';
 import {
   CATALOG_QUEUE,
   COMMERCE_QUEUE,
   INVENTORY_QUEUE,
   PAYMENT_QUEUE,
-} from '@windsurf/common/messaging/patterns';
-import { rmqClientOptions } from '@windsurf/common/messaging/client-options';
+} from '@windly/common/messaging/patterns';
+import { rmqClientOptions } from '@windly/common/messaging/client-options';
 import { CatalogController } from './catalog/catalog.controller';
 import { CommerceController } from './commerce/commerce.controller';
 import { InventoryController } from './inventory/inventory.controller';

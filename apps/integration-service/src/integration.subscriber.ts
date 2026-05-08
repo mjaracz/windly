@@ -1,8 +1,8 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { DomainEvent } from '@windsurf/common/events/domain-event';
-import { DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { DomainEvent } from '@windly/common/events/domain-event';
+import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { Repository } from 'typeorm';
 import { IntegrationDispatchEntity } from './integration-dispatch.entity';
 import { OrderExportService } from './order-export.service';

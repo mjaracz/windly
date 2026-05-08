@@ -12,7 +12,7 @@ This file maps core backend and platform capabilities to concrete repository art
 | TimescaleDB | `postgres-notifications` uses TimescaleDB, init SQL in `infra/postgres/notifications-init.sql` |
 | Patroni | Reference config in `infra/patroni/patroni.yml` |
 | Swagger / OpenAPI | `@nestjs/swagger` setup in `apps/api-gateway/src/main.ts` |
-| Postman | `postman/windsurfing-platform.postman_collection.json` |
+| Postman | `postman/windly-platform.postman_collection.json` |
 | GitHub / GitLab workflows | GitHub Actions in `.github/workflows/ci.yml`; GitLab-compatible flow can reuse Docker/Helm artefacts |
 | GitHub Actions / Jenkins | `.github/workflows/ci.yml`, `Jenkinsfile` |
 | SonarQube, ESLint, Prettier | `sonar-project.properties`, `eslint.config.js`, `.prettierrc` |
@@ -23,10 +23,10 @@ This file maps core backend and platform capabilities to concrete repository art
 | AWS CloudWatch | Per-service log groups in `infra/terraform/aws/main.tf` |
 | AWS API Gateway | HTTP API Gateway resource in `infra/terraform/aws/main.tf` |
 | Docker | `Dockerfile`, `docker-compose.yml` |
-| Kubernetes / Helm | `deploy/helm/windsurf-platform` |
+| Kubernetes / Helm | `deploy/helm/windly-platform` |
 | Splunk | Compose profile and notes in `observability/splunk/README.md` |
 | Prometheus / Grafana | `observability/prometheus`, `observability/grafana` |
-| Spinnaker / ArgoCD | `deploy/spinnaker/pipeline.json`, `deploy/argocd/windsurf-platform-application.yaml` |
+| Spinnaker / ArgoCD | `deploy/spinnaker/pipeline.json`, `deploy/argocd/windly-platform-application.yaml` |
 | Terraform / AWS CDK | `infra/terraform/aws`, `infra/aws-cdk` |
 | CI/CD quality gates | CI runs install, lint, typecheck, build, Docker build |
 

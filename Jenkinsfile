@@ -32,7 +32,7 @@ pipeline {
         branch 'main'
       }
       steps {
-        sh 'docker build -t productiv-windsurfing-platform:${BUILD_NUMBER} .'
+        sh 'docker build -t windly-platform:${BUILD_NUMBER} .'
       }
     }
   }

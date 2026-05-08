@@ -14,17 +14,17 @@ import {
   COMMERCE_PATTERNS,
   INVENTORY_PATTERNS,
   PAYMENT_PATTERNS,
-} from '@windsurf/common/messaging/patterns';
+} from '@windly/common/messaging/patterns';
 import {
   rmqClientOptions,
   rmqServerOptions,
-} from '@windsurf/common/messaging/client-options';
-import { fail, ok } from '@windsurf/common/messaging/rpc';
+} from '@windly/common/messaging/client-options';
+import { fail, ok } from '@windly/common/messaging/rpc';
 import { NEVER, of } from 'rxjs';
 import request from 'supertest';
 import type { Response } from 'supertest';
 import { configureApiGatewayApp } from '../src/configure-app';
-import { sendRpc } from '@windsurf/common/messaging/send-rpc';
+import { sendRpc } from '@windly/common/messaging/send-rpc';
 
 describe('api-gateway e2e', () => {
   let app: INestApplication | undefined;
@@ -91,7 +91,7 @@ describe('api-gateway e2e', () => {
       .send(catalogPayload())
       .expect(201)
       .expect((response: Response) => {
-        expect(response.body.productId).toBe('BOARD-FREERIDE-145');
+        expect(response.body.productId).toBe('ITEM-TRAIL-001');
       });
 
     await request(app!.getHttpServer())
@@ -105,7 +105,7 @@ describe('api-gateway e2e', () => {
   it('delegates inventory, commerce, and payment endpoints to workers', async () => {
     await request(app!.getHttpServer())
       .post('/inventory/stock')
-      .send({ productId: 'BOARD-FREERIDE-145', availableUnits: 6 })
+      .send({ productId: 'ITEM-TRAIL-001', availableUnits: 6 })
       .expect(201)
       .expect((response: Response) => {
         expect(response.body.availableUnits).toBe(6);
@@ -115,7 +115,7 @@ describe('api-gateway e2e', () => {
       .post('/orders')
       .send({
         customerEmail: 'ada@example.com',
-        lines: [{ productId: 'BOARD-FREERIDE-145', quantity: 1 }],
+        lines: [{ productId: 'ITEM-TRAIL-001', quantity: 1 }],
       })
       .expect(201)
       .expect((response: Response) => {
@@ -125,7 +125,7 @@ describe('api-gateway e2e', () => {
     await request(app!.getHttpServer())
       .post('/rentals')
       .send({
-        productId: 'BOARD-FREERIDE-145',
+        productId: 'ITEM-TRAIL-001',
         quantity: 1,
         startsOn: '2026-06-03',
         endsOn: '2026-06-10',
@@ -193,7 +193,7 @@ describe('api-gateway e2e', () => {
   it('rejects invalid request bodies before reaching workers', async () => {
     await request(app!.getHttpServer())
       .post('/catalog/items')
-      .send({ productId: 'BOARD-FREERIDE-145' })
+      .send({ productId: 'ITEM-TRAIL-001' })
       .expect(400);
   });
 });
@@ -218,11 +218,11 @@ function resolveInventory(pattern: string, payload: unknown) {
       return fail('NOT_FOUND', `Inventory stock for ${productId} was not found.`);
     }
 
-    return ok({ productId: 'BOARD-FREERIDE-145', availableUnits: 6, reservedUnits: 0 });
+    return ok({ productId: 'ITEM-TRAIL-001', availableUnits: 6, reservedUnits: 0 });
   }
 
   if (pattern === INVENTORY_PATTERNS.GET_STOCK || pattern === INVENTORY_PATTERNS.ADJUST_STOCK) {
-    return ok({ productId: 'BOARD-FREERIDE-145', availableUnits: 6, reservedUnits: 0 });
+    return ok({ productId: 'ITEM-TRAIL-001', availableUnits: 6, reservedUnits: 0 });
   }
 
   return fail('UNSUPPORTED_PATTERN', pattern);
@@ -254,10 +254,10 @@ function resolvePayment(pattern: string) {
 
 function catalogPayload() {
   return {
-    productId: 'BOARD-FREERIDE-145',
-    name: 'Freeride board 145L',
-    description: 'Stable freeride board for intermediate windsurfers.',
-    category: 'board',
+    productId: 'ITEM-TRAIL-001',
+    name: 'Trail camera kit',
+    description: 'Portable equipment kit for field teams and rental customers.',
+    category: 'equipment',
     purchasePriceCents: 489_900,
     rentalPricePerDayCents: 17_900,
     currency: 'PLN',

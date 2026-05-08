@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { createTypeOrmOptions } from '@windsurf/common/config/typeorm-options';
-import { EventSourcingModule } from '@windsurf/common/events/event-sourcing.module';
+import { createTypeOrmOptions } from '@windly/common/config/typeorm-options';
+import { EventSourcingModule } from '@windly/common/events/event-sourcing.module';
 import { PaymentController } from './payment.controller';
 import { PaymentRecordEntity } from './payment-record.entity';
 import { PaymentService } from './payment.service';

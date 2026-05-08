@@ -1,5 +1,5 @@
 {
-  "application": "windsurf-platform",
+  "application": "windly-platform",
   "name": "Build and deploy to EKS",
   "stages": [
     {
@@ -16,7 +16,7 @@
       "type": "deployManifest",
       "account": "eks-prod",
       "cloudProvider": "kubernetes",
-      "manifestArtifactId": "baked-windsurf-platform"
+      "manifestArtifactId": "baked-windly-platform"
     }
   ],
   "triggers": [
@@ -24,7 +24,7 @@
       "type": "docker",
       "enabled": true,
       "account": "github-container-registry",
-      "repository": "ghcr.io/example/productiv-windsurfing-platform"
+      "repository": "ghcr.io/example/windly-platform"
     }
   ]
 }

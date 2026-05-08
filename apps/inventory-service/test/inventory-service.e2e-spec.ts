@@ -1,9 +1,9 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
-import type { DomainEvent } from '@windsurf/common/events/domain-event';
-import { DOMAIN_EVENTS, INVENTORY_PATTERNS } from '@windsurf/common/messaging/patterns';
-import type { RpcResult } from '@windsurf/common/messaging/rpc';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
+import type { DomainEvent } from '@windly/common/events/domain-event';
+import { DOMAIN_EVENTS, INVENTORY_PATTERNS } from '@windly/common/messaging/patterns';
+import type { RpcResult } from '@windly/common/messaging/rpc';
 import { firstValueFrom } from 'rxjs';
 import {
   createTestingModule,
@@ -44,11 +44,11 @@ describe('inventory-service e2e', () => {
   });
 
   it('creates a stock projection from a catalog event', async () => {
-    await eventBus.emit(catalogCreatedEvent('BOARD-FREERIDE-145'));
+    await eventBus.emit(catalogCreatedEvent('ITEM-TRAIL-001'));
 
     const result = await firstValueFrom(
       started!.client.send<RpcResult<InventoryStockEntity>>(INVENTORY_PATTERNS.GET_STOCK, {
-        payload: { productId: 'BOARD-FREERIDE-145' },
+        payload: { productId: 'ITEM-TRAIL-001' },
       }),
     );
 
@@ -60,13 +60,13 @@ describe('inventory-service e2e', () => {
   it('adjusts and reserves stock through worker message patterns', async () => {
     const adjusted = await firstValueFrom(
       started!.client.send<RpcResult<InventoryStockEntity>>(INVENTORY_PATTERNS.ADJUST_STOCK, {
-        payload: { productId: 'BOARD-FREERIDE-145', availableUnits: 6 },
+        payload: { productId: 'ITEM-TRAIL-001', availableUnits: 6 },
       }),
     );
     const reserved = await firstValueFrom(
       started!.client.send<RpcResult<InventoryStockEntity>>(INVENTORY_PATTERNS.RESERVE_STOCK, {
         payload: {
-          productId: 'BOARD-FREERIDE-145',
+          productId: 'ITEM-TRAIL-001',
           quantity: 2,
           reason: 'purchase',
           referenceId: 'order_123',
@@ -87,14 +87,14 @@ describe('inventory-service e2e', () => {
   it('rejects reservations that exceed free stock', async () => {
     await firstValueFrom(
       started!.client.send(INVENTORY_PATTERNS.ADJUST_STOCK, {
-        payload: { productId: 'BOARD-FREERIDE-145', availableUnits: 1 },
+        payload: { productId: 'ITEM-TRAIL-001', availableUnits: 1 },
       }),
     );
 
     const result = await firstValueFrom(
       started!.client.send<RpcResult<InventoryStockEntity>>(INVENTORY_PATTERNS.RESERVE_STOCK, {
         payload: {
-          productId: 'BOARD-FREERIDE-145',
+          productId: 'ITEM-TRAIL-001',
           quantity: 2,
           reason: 'rental',
           referenceId: 'rental_123',

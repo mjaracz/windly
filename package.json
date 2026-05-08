@@ -1,8 +1,8 @@
 {
-  "name": "productiv-windsurfing-platform",
+  "name": "windly-platform",
   "version": "0.1.0",
   "private": true,
-  "description": "Portfolio backend: domain-oriented NestJS microservices for windsurfing equipment commerce and rental.",
+  "description": "Portfolio backend: domain-oriented NestJS microservices for multi-category equipment commerce and rental.",
   "packageManager": "pnpm@9.15.4",
   "engines": {
     "node": ">=22"

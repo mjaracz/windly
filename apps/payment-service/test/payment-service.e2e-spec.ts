@@ -1,8 +1,8 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
-import { DOMAIN_EVENTS, PAYMENT_PATTERNS } from '@windsurf/common/messaging/patterns';
-import type { RpcResult } from '@windsurf/common/messaging/rpc';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
+import { DOMAIN_EVENTS, PAYMENT_PATTERNS } from '@windly/common/messaging/patterns';
+import type { RpcResult } from '@windly/common/messaging/rpc';
 import { firstValueFrom } from 'rxjs';
 import {
   createTestingModule,

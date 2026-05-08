@@ -4,12 +4,12 @@ import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Bucket, BucketEncryption } from 'aws-cdk-lib/aws-s3';
 import { Construct } from 'constructs';
 
-export class WindsurfPlatformStack extends Stack {
+export class WindlyPlatformStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
     new Repository(this, 'BackendRepository', {
-      repositoryName: 'windsurf-platform/backend',
+      repositoryName: 'windly-platform/backend',
       imageScanOnPush: true,
     });
 
@@ -29,7 +29,7 @@ export class WindsurfPlatformStack extends Stack {
       'integrations',
     ]) {
       new LogGroup(this, `${serviceName}LogGroup`, {
-        logGroupName: `/aws/eks/windsurf-platform/${serviceName}`,
+        logGroupName: `/aws/eks/windly-platform/${serviceName}`,
         retention: RetentionDays.ONE_MONTH,
       });
     }

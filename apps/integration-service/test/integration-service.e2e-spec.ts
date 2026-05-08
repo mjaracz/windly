@@ -1,8 +1,8 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test } from '@nestjs/testing';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import type { DomainEvent } from '@windsurf/common/events/domain-event';
-import { DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import type { DomainEvent } from '@windly/common/events/domain-event';
+import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { FakeEventBus, InMemoryRepository } from '../../testing/e2e/fakes';
 import { IntegrationDispatchEntity } from '../src/integration-dispatch.entity';
 import { IntegrationSubscriber } from '../src/integration.subscriber';

@@ -1,7 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { DomainEvent } from '@windsurf/common/events/domain-event';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { DomainEvent } from '@windly/common/events/domain-event';
 import { Repository } from 'typeorm';
 import { NotificationLogEntity } from './notification-log.entity';
 
@@ -26,7 +26,7 @@ export class NotificationSubscriber implements OnModuleInit {
   private async handle(event: DomainEvent): Promise<void> {
     const payload = event.payload as Record<string, unknown>;
     const recipient =
-      typeof payload.customerEmail === 'string' ? payload.customerEmail : 'ops@windsurf.local';
+      typeof payload.customerEmail === 'string' ? payload.customerEmail : 'ops@windly.local';
 
     await this.notifications.save(
       this.notifications.create({

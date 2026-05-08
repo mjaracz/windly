@@ -1,20 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: windsurf-platform
+  name: windly-platform
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/example/productiv-windsurfing-platform.git
+    repoURL: https://github.com/example/windly-platform.git
     targetRevision: main
-    path: deploy/helm/windsurf-platform
+    path: deploy/helm/windly-platform
     helm:
       valueFiles:
         - values.yaml
   destination:
     server: https://kubernetes.default.svc
-    namespace: windsurf-platform
+    namespace: windly-platform
   syncPolicy:
     automated:
       prune: true

@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "windsurf.fullname" . }}-api-gateway
+  name: {{ include "windly.fullname" . }}-api-gateway
   labels:
-    {{- include "windsurf.labels" . | nindent 4 }}
+    {{- include "windly.labels" . | nindent 4 }}
 spec:
   type: ClusterIP
   selector:

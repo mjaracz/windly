@@ -1,6 +1,6 @@
 variable "project_name" {
   type    = string
-  default = "windsurf-platform"
+  default = "windly-platform"
 }
 
 variable "environment" {
@@ -36,7 +36,7 @@ variable "rds_instance_class" {
 
 variable "db_username" {
   type    = string
-  default = "windsurf"
+  default = "windly"
 }
 
 variable "db_password" {

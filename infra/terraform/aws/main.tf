@@ -60,7 +60,7 @@ resource "aws_db_subnet_group" "services" {
 
 resource "aws_security_group" "rds" {
   name        = "${var.project_name}-${var.environment}-rds"
-  description = "RDS access for windsurfing platform services"
+  description = "RDS access for Windly services"
   vpc_id      = var.vpc_id
 }
 
@@ -116,7 +116,7 @@ module "eks" {
     workers = {
       selectors = [
         {
-          namespace = "windsurf-platform"
+          namespace = "windly-platform"
           labels = {
             workload = "worker"
           }

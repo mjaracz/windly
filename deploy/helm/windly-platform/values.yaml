@@ -1,5 +1,5 @@
 image:
-  repository: ghcr.io/example/productiv-windsurfing-platform
+  repository: ghcr.io/example/windly-platform
   tag: latest
   pullPolicy: IfNotPresent
 
@@ -10,7 +10,7 @@ serviceAccount:
 
 rabbitmq:
   url: amqp://guest:guest@rabbitmq.default.svc.cluster.local:5672
-  eventExchange: windsurf.events
+  eventExchange: windly.events
 
 apiGateway:
   replicas: 2
@@ -56,8 +56,8 @@ workers:
     dbHost: integrations-rds.cluster.local
 
 database:
-  username: windsurf
-  passwordSecretName: windsurf-db
+  username: windly
+  passwordSecretName: windly-db
   passwordSecretKey: password
   sync: "false"
 

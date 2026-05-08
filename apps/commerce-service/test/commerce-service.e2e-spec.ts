@@ -1,14 +1,14 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
-import type { DomainEvent } from '@windsurf/common/events/domain-event';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
+import type { DomainEvent } from '@windly/common/events/domain-event';
 import {
   CATALOG_PATTERNS,
   DOMAIN_EVENTS,
   INVENTORY_PATTERNS,
   COMMERCE_PATTERNS,
-} from '@windsurf/common/messaging/patterns';
-import { ok, fail, type RpcResult } from '@windsurf/common/messaging/rpc';
+} from '@windly/common/messaging/patterns';
+import { ok, fail, type RpcResult } from '@windly/common/messaging/rpc';
 import { of } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -66,7 +66,7 @@ describe('commerce-service e2e', () => {
       started!.client.send<RpcResult<PurchaseOrderEntity>>(COMMERCE_PATTERNS.PLACE_ORDER, {
         payload: {
           customerEmail: 'ada@example.com',
-          lines: [{ productId: 'BOARD-FREERIDE-145', quantity: 1 }],
+          lines: [{ productId: 'ITEM-TRAIL-001', quantity: 1 }],
         },
       }),
     );
@@ -93,7 +93,7 @@ describe('commerce-service e2e', () => {
     const result = await firstValueFrom(
       started!.client.send<RpcResult<RentalAgreementEntity>>(COMMERCE_PATTERNS.CREATE_RENTAL, {
         payload: {
-          productId: 'BOARD-FREERIDE-145',
+          productId: 'ITEM-TRAIL-001',
           quantity: 1,
           startsOn: '2026-06-03',
           endsOn: '2026-06-10',
@@ -129,13 +129,13 @@ function resolveCatalog(pattern: string, payload: unknown): RpcResult<unknown> {
   }
 
   const productId = (payload as { payload?: { productId?: string } }).payload?.productId;
-  if (productId !== 'BOARD-FREERIDE-145') {
+  if (productId !== 'ITEM-TRAIL-001') {
     return fail('NOT_FOUND', `Catalog item ${productId} was not found.`);
   }
 
   return ok({
     productId,
-    name: 'Freeride board 145L',
+    name: 'Trail camera kit',
     purchasePriceCents: 489_900,
     rentalPricePerDayCents: 17_900,
     currency: 'PLN',

@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
-import { DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
-import { ok, RpcResult } from '@windsurf/common/messaging/rpc';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
+import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
+import { ok, RpcResult } from '@windly/common/messaging/rpc';
 import { Repository } from 'typeorm';
 import { PaymentRecordEntity } from './payment-record.entity';
 

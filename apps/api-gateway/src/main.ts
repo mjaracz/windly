@@ -12,7 +12,7 @@ async function bootstrap(): Promise<void> {
   configureApiGatewayApp(app);
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('Windsurfing Commerce API')
+    .setTitle('Windly Commerce API')
     .setDescription('REST-only API Gateway for domain-oriented NestJS workers.')
     .setVersion('0.1.0')
     .addTag('catalog')

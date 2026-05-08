@@ -1,10 +1,10 @@
 # Windly
 
-The domain is buying and renting windsurfing equipment. The backend is intentionally split into
+The domain is buying and renting equipment. The backend is intentionally split into
 domain-oriented NestJS microservices:
 
 - `api-gateway` exposes REST and Swagger only.
-- `catalog-service` owns windsurfing equipment catalog data.
+- `catalog-service` owns equipment catalog data.
 - `inventory-service` owns stock and reservations.
 - `commerce-service` owns purchases and rentals.
 - `payment-service` owns payment authorizations.
@@ -43,18 +43,18 @@ http://localhost:8000.
 
 ## Example Flow
 
-1. Create a rentable and purchasable board: `POST /catalog/items`.
-2. Set board inventory: `POST /inventory/stock`.
-3. Create a board rental: `POST /rentals`.
+1. Create a rentable and purchasable item: `POST /catalog/items`.
+2. Set item inventory: `POST /inventory/stock`.
+3. Create an equipment rental: `POST /rentals`.
 4. Place a purchase order: `POST /orders`.
 5. Authorize payment for the purchase order: `POST /payments/authorizations`.
 6. Check event-driven side effects in notification and integration databases.
 
-The Postman collection includes a ready board rental request for `BOARD-FREERIDE-145` from
+The Postman collection includes a ready equipment rental request for `ITEM-TRAIL-001` from
 `2026-06-03` to `2026-06-10`. With a rental price of `17900` cents per day and quantity `1`,
 the expected rental total is `125300` cents and the agreement status is `CONFIRMED`.
 
-Postman collection: `postman/windsurfing-platform.postman_collection.json`.
+Postman collection: `postman/windly-platform.postman_collection.json`.
 
 ## Architecture
 
@@ -62,7 +62,7 @@ Postman collection: `postman/windsurfing-platform.postman_collection.json`.
 flowchart LR
   api["API Gateway REST + Swagger"]
   rabbit["RabbitMQ AMQP"]
-  events["AMQP topic exchange: windsurf.events"]
+  events["AMQP topic exchange: windly.events"]
 
   catalog["Catalog worker + PostgreSQL/Citus"]
   inventory["Inventory worker + PostgreSQL"]

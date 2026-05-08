@@ -17,7 +17,7 @@
     "moduleResolution": "node",
     "esModuleInterop": true,
     "paths": {
-      "@windsurf/common/*": ["libs/common/src/*"]
+      "@windly/common/*": ["libs/common/src/*"]
     }
   },
   "include": ["apps/**/*.ts", "libs/**/*.ts"],

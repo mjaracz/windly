@@ -17,7 +17,7 @@ events through RabbitMQ.
 
 AMQP exchange:
 
-- Name: `windsurf.events`
+- Name: `windly.events`
 - Type: `topic`
 - Durability: `durable`
 

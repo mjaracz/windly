@@ -2,14 +2,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "windsurf.fullname" . }}-api-gateway
+  name: {{ include "windly.fullname" . }}-api-gateway
   labels:
-    {{- include "windsurf.labels" . | nindent 4 }}
+    {{- include "windly.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ include "windsurf.fullname" . }}-api-gateway
+    name: {{ include "windly.fullname" . }}-api-gateway
   minReplicas: {{ .Values.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:

@@ -1,6 +1,6 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Injectable } from '@nestjs/common';
-import { DomainEvent } from '@windsurf/common/events/domain-event';
+import { DomainEvent } from '@windly/common/events/domain-event';
 
 interface ExportResult {
   sent: boolean;

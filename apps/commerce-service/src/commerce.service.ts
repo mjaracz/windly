@@ -2,14 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { InjectRepository } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
 import {
   CATALOG_PATTERNS,
   DOMAIN_EVENTS,
   INVENTORY_PATTERNS,
-} from '@windsurf/common/messaging/patterns';
-import { fail, ok, RpcResult } from '@windsurf/common/messaging/rpc';
+} from '@windly/common/messaging/patterns';
+import { fail, ok, RpcResult } from '@windly/common/messaging/rpc';
 import { firstValueFrom } from 'rxjs';
 import { Repository } from 'typeorm';
 import { CATALOG_CLIENT, INVENTORY_CLIENT } from './client-tokens';

@@ -5,7 +5,7 @@ import type { ClientProxy } from '@nestjs/microservices';
 import { ClientProxyFactory, Transport } from '@nestjs/microservices';
 import { Test } from '@nestjs/testing';
 import type { TestingModuleBuilder } from '@nestjs/testing';
-import type { DomainEvent, AppendEventInput } from '@windsurf/common/events/domain-event';
+import type { DomainEvent, AppendEventInput } from '@windly/common/events/domain-event';
 import type { Observable } from 'rxjs';
 
 type Where<T extends object> = Partial<T>;

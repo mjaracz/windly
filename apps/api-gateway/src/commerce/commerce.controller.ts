@@ -1,9 +1,9 @@
 import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import { COMMERCE_PATTERNS } from '@windsurf/common/messaging/patterns';
-import { sendRpc } from '@windsurf/common/messaging/send-rpc';
-import { unwrapRpc } from '@windsurf/common/messaging/unwrap-rpc';
+import { COMMERCE_PATTERNS } from '@windly/common/messaging/patterns';
+import { sendRpc } from '@windly/common/messaging/send-rpc';
+import { unwrapRpc } from '@windly/common/messaging/unwrap-rpc';
 import { COMMERCE_CLIENT } from '../client-tokens';
 import { CreateRentalDto } from './dto/create-rental.dto';
 import { PlaceOrderDto } from './dto/place-order.dto';

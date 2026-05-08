@@ -3,9 +3,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "windsurf.fullname" $ }}-{{ $name }}
+  name: {{ include "windly.fullname" $ }}-{{ $name }}
   labels:
-    {{- include "windsurf.labels" $ | nindent 4 }}
+    {{- include "windly.labels" $ | nindent 4 }}
     app.kubernetes.io/component: {{ $name }}
 spec:
   replicas: {{ $worker.replicas }}
@@ -19,7 +19,7 @@ spec:
         app.kubernetes.io/instance: {{ $.Release.Name }}
         app.kubernetes.io/component: {{ $name }}
     spec:
-      serviceAccountName: {{ include "windsurf.serviceAccountName" $ }}
+      serviceAccountName: {{ include "windly.serviceAccountName" $ }}
       containers:
         - name: {{ $name }}
           image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}"
@@ -27,7 +27,7 @@ spec:
           command: ["node", "dist/apps/{{ $worker.appPath }}/src/main.js"]
           envFrom:
             - configMapRef:
-                name: {{ include "windsurf.fullname" $ }}-config
+                name: {{ include "windly.fullname" $ }}-config
           env:
             - name: SERVICE_NAME
               value: {{ $name | quote }}

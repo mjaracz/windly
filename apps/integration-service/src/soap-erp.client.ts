@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { DomainEvent } from '@windsurf/common/events/domain-event';
+import { DomainEvent } from '@windly/common/events/domain-event';
 import soap from 'soap';
 
 interface SoapPushResult {

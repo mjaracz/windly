@@ -1,21 +1,21 @@
-{{- define "windsurf.name" -}}
+{{- define "windly.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "windsurf.fullname" -}}
-{{- printf "%s-%s" .Release.Name (include "windsurf.name" .) | trunc 63 | trimSuffix "-" -}}
+{{- define "windly.fullname" -}}
+{{- printf "%s-%s" .Release.Name (include "windly.name" .) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "windsurf.labels" -}}
-app.kubernetes.io/name: {{ include "windsurf.name" . }}
+{{- define "windly.labels" -}}
+app.kubernetes.io/name: {{ include "windly.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
-{{- define "windsurf.serviceAccountName" -}}
+{{- define "windly.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create -}}
-{{ include "windsurf.fullname" . }}
+{{ include "windly.fullname" . }}
 {{- else -}}
 default
 {{- end -}}

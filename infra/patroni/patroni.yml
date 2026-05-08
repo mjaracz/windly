@@ -1,4 +1,4 @@
-scope: windsurf-postgres
+scope: windly-postgres
 namespace: /service/
 name: postgres-1
 

@@ -3,7 +3,7 @@ import { Type } from 'class-transformer';
 import { IsArray, IsEmail, IsInt, IsNotEmpty, IsString, Min, ValidateNested } from 'class-validator';
 
 class PlaceOrderLineDto {
-  @ApiProperty({ example: 'BOARD-FREERIDE-145' })
+  @ApiProperty({ example: 'ITEM-TRAIL-001' })
   @IsString()
   @IsNotEmpty()
   productId: string;

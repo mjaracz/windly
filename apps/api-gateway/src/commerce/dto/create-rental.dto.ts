@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsDateString, IsEmail, IsInt, IsNotEmpty, IsString, Min } from 'class-validator';
 
 export class CreateRentalDto {
-  @ApiProperty({ example: 'BOARD-FREERIDE-145' })
+  @ApiProperty({ example: 'ITEM-TRAIL-001' })
   @IsString()
   @IsNotEmpty()
   productId: string;

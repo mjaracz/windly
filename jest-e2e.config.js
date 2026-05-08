@@ -6,7 +6,7 @@ module.exports = {
     '^.+\\.(t|j)s$': 'ts-jest',
   },
   moduleNameMapper: {
-    '^@windsurf/common/(.*)$': '<rootDir>/libs/common/src/$1',
+    '^@windly/common/(.*)$': '<rootDir>/libs/common/src/$1',
   },
   testEnvironment: 'node',
 };

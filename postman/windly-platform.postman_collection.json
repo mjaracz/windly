@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Windsurfing Platform",
+    "name": "Windly",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -23,7 +23,7 @@
         "url": "{{baseUrl}}/catalog/items",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"name\": \"Freeride board 145L\",\n  \"description\": \"Stable freeride board for intermediate windsurfers.\",\n  \"category\": \"board\",\n  \"purchasePriceCents\": 489900,\n  \"rentalPricePerDayCents\": 17900,\n  \"currency\": \"PLN\",\n  \"rentable\": true,\n  \"purchasable\": true\n}"
+          "raw": "{\n  \"productId\": \"ITEM-TRAIL-001\",\n  \"name\": \"Trail camera kit\",\n  \"description\": \"Portable equipment kit for field teams and rental customers.\",\n  \"category\": \"equipment\",\n  \"purchasePriceCents\": 489900,\n  \"rentalPricePerDayCents\": 17900,\n  \"currency\": \"PLN\",\n  \"rentable\": true,\n  \"purchasable\": true\n}"
         }
       }
     },
@@ -40,7 +40,7 @@
         "url": "{{baseUrl}}/inventory/stock",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"availableUnits\": 6\n}"
+          "raw": "{\n  \"productId\": \"ITEM-TRAIL-001\",\n  \"availableUnits\": 6\n}"
         }
       }
     },
@@ -57,7 +57,7 @@
         "url": "{{baseUrl}}/orders",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"customerEmail\": \"ada@example.com\",\n  \"lines\": [\n    {\n      \"productId\": \"BOARD-FREERIDE-145\",\n      \"quantity\": 1\n    }\n  ]\n}"
+          "raw": "{\n  \"customerEmail\": \"ada@example.com\",\n  \"lines\": [\n    {\n      \"productId\": \"ITEM-TRAIL-001\",\n      \"quantity\": 1\n    }\n  ]\n}"
         }
       }
     },
@@ -74,7 +74,7 @@
         "url": "{{baseUrl}}/rentals",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"productId\": \"BOARD-FREERIDE-145\",\n  \"quantity\": 1,\n  \"startsOn\": \"2026-06-03\",\n  \"endsOn\": \"2026-06-10\",\n  \"customerEmail\": \"ada@example.com\"\n}"
+          "raw": "{\n  \"productId\": \"ITEM-TRAIL-001\",\n  \"quantity\": 1,\n  \"startsOn\": \"2026-06-03\",\n  \"endsOn\": \"2026-06-10\",\n  \"customerEmail\": \"ada@example.com\"\n}"
         }
       }
     },

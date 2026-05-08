@@ -1,9 +1,9 @@
 import { Body, Controller, Inject, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
-import { PAYMENT_PATTERNS } from '@windsurf/common/messaging/patterns';
-import { sendRpc } from '@windsurf/common/messaging/send-rpc';
-import { unwrapRpc } from '@windsurf/common/messaging/unwrap-rpc';
+import { PAYMENT_PATTERNS } from '@windly/common/messaging/patterns';
+import { sendRpc } from '@windly/common/messaging/send-rpc';
+import { unwrapRpc } from '@windly/common/messaging/unwrap-rpc';
 import { PAYMENT_CLIENT } from '../client-tokens';
 import { AuthorizePaymentDto } from './dto/authorize-payment.dto';
 

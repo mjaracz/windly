@@ -1,9 +1,9 @@
 import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import { INVENTORY_PATTERNS } from '@windsurf/common/messaging/patterns';
-import { sendRpc } from '@windsurf/common/messaging/send-rpc';
-import { unwrapRpc } from '@windsurf/common/messaging/unwrap-rpc';
+import { INVENTORY_PATTERNS } from '@windly/common/messaging/patterns';
+import { sendRpc } from '@windly/common/messaging/send-rpc';
+import { unwrapRpc } from '@windly/common/messaging/unwrap-rpc';
 import { INVENTORY_CLIENT } from '../client-tokens';
 import { AdjustStockDto } from './dto/adjust-stock.dto';
 

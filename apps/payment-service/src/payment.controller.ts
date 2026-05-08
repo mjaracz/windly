@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { PAYMENT_PATTERNS } from '@windsurf/common/messaging/patterns';
-import { RpcEnvelope } from '@windsurf/common/messaging/rpc';
+import { PAYMENT_PATTERNS } from '@windly/common/messaging/patterns';
+import { RpcEnvelope } from '@windly/common/messaging/rpc';
 import { AuthorizePaymentCommand, PaymentService } from './payment.service';
 
 @Controller()

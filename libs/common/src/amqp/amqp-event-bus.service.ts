@@ -8,7 +8,7 @@ type DomainEventHandler = (event: DomainEvent) => Promise<void>;
 export class AmqpEventBusService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(AmqpEventBusService.name);
   private readonly url = process.env.RABBITMQ_URL ?? 'amqp://guest:guest@localhost:5672';
-  private readonly exchange = process.env.AMQP_EVENT_EXCHANGE ?? 'windsurf.events';
+  private readonly exchange = process.env.AMQP_EVENT_EXCHANGE ?? 'windly.events';
   private readonly connectAttempts = positiveInteger(process.env.AMQP_CONNECT_ATTEMPTS, 20);
   private readonly connectRetryDelayMs = positiveInteger(
     process.env.AMQP_CONNECT_RETRY_DELAY_MS,

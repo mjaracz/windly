@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { DomainEvent } from '@windsurf/common/events/domain-event';
-import { DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { DomainEvent } from '@windly/common/events/domain-event';
+import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { CommerceService } from './commerce.service';
 
 @Injectable()

@@ -1,8 +1,8 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import { EventStoreService } from '@windsurf/common/events/event-store.service';
-import { CATALOG_PATTERNS, DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
-import type { RpcResult } from '@windsurf/common/messaging/rpc';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import { EventStoreService } from '@windly/common/events/event-store.service';
+import { CATALOG_PATTERNS, DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
+import type { RpcResult } from '@windly/common/messaging/rpc';
 import { firstValueFrom } from 'rxjs';
 import {
   createTestingModule,
@@ -50,7 +50,7 @@ describe('catalog-service e2e', () => {
     );
 
     expect(result.ok).toBe(true);
-    expect(result.data?.productId).toBe('BOARD-FREERIDE-145');
+    expect(result.data?.productId).toBe('ITEM-TRAIL-001');
     expect(result.data?.currency).toBe('PLN');
     expect(repository.all()).toHaveLength(1);
     expect(eventBus.published).toHaveLength(1);
@@ -86,23 +86,23 @@ describe('catalog-service e2e', () => {
     );
     const item = await firstValueFrom(
       started!.client.send<RpcResult<CatalogItemEntity>>(CATALOG_PATTERNS.GET_ITEM, {
-        payload: { productId: 'BOARD-FREERIDE-145' },
+        payload: { productId: 'ITEM-TRAIL-001' },
       }),
     );
 
     expect(list.ok).toBe(true);
     expect(list.data).toHaveLength(1);
     expect(item.ok).toBe(true);
-    expect(item.data?.name).toBe('Freeride board 145L');
+    expect(item.data?.name).toBe('Trail camera kit');
   });
 });
 
 function catalogItem(): CreateCatalogItemCommand {
   return {
-    productId: 'BOARD-FREERIDE-145',
-    name: 'Freeride board 145L',
-    description: 'Stable freeride board for intermediate windsurfers.',
-    category: 'board',
+    productId: 'ITEM-TRAIL-001',
+    name: 'Trail camera kit',
+    description: 'Portable equipment kit for field teams and rental customers.',
+    category: 'equipment',
     purchasePriceCents: 489_900,
     rentalPricePerDayCents: 17_900,
     currency: 'pln',

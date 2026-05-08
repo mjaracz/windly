@@ -1,8 +1,8 @@
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test } from '@nestjs/testing';
-import { AmqpEventBusService } from '@windsurf/common/amqp/amqp-event-bus.service';
-import type { DomainEvent } from '@windsurf/common/events/domain-event';
-import { DOMAIN_EVENTS } from '@windsurf/common/messaging/patterns';
+import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
+import type { DomainEvent } from '@windly/common/events/domain-event';
+import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import {
   FakeEventBus,
   InMemoryRepository,
@@ -49,7 +49,7 @@ describe('notification-service e2e', () => {
     await eventBus.emit(inventoryAdjustedEvent());
     await moduleRef.close();
 
-    expect(repository.all()[0].recipient).toBe('ops@windsurf.local');
+    expect(repository.all()[0].recipient).toBe('ops@windly.local');
     expect(repository.all()[0].channel).toBe('OPS');
   });
 });
@@ -73,12 +73,12 @@ function inventoryAdjustedEvent(): DomainEvent {
   return {
     eventId: 'event_inventory_adjusted',
     type: DOMAIN_EVENTS.INVENTORY_STOCK_ADJUSTED,
-    aggregateId: 'BOARD-FREERIDE-145',
+    aggregateId: 'ITEM-TRAIL-001',
     aggregateType: 'inventory_stock',
     version: 1,
     occurredAt: new Date().toISOString(),
     payload: {
-      productId: 'BOARD-FREERIDE-145',
+      productId: 'ITEM-TRAIL-001',
     },
   };
 }

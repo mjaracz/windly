@@ -1,11 +1,11 @@
-name: windsurfing-platform
+name: windly-platform
 
 x-app-env: &app-env
   NODE_ENV: development
   RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
-  AMQP_EVENT_EXCHANGE: windsurf.events
-  DB_USERNAME: windsurf
-  DB_PASSWORD: windsurf
+  AMQP_EVENT_EXCHANGE: windly.events
+  DB_USERNAME: windly
+  DB_PASSWORD: windly
   TYPEORM_SYNC: "true"
   AWS_REGION: eu-central-1
 
@@ -31,15 +31,15 @@ services:
   postgres-catalog:
     image: citusdata/citus:12.1
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: catalog
     ports:
       - "5441:5432"
     volumes:
       - ./infra/postgres/catalog-init.sql:/docker-entrypoint-initdb.d/001-catalog.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d catalog"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d catalog"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -47,15 +47,15 @@ services:
   postgres-inventory:
     image: postgres:16
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: inventory
     ports:
       - "5442:5432"
     volumes:
       - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d inventory"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d inventory"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -63,15 +63,15 @@ services:
   postgres-commerce:
     image: postgres:16
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: commerce
     ports:
       - "5443:5432"
     volumes:
       - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d commerce"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d commerce"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -79,15 +79,15 @@ services:
   postgres-payments:
     image: postgres:16
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: payments
     ports:
       - "5444:5432"
     volumes:
       - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d payments"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d payments"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -95,15 +95,15 @@ services:
   postgres-notifications:
     image: timescale/timescaledb:2.17.2-pg16
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: notifications
     ports:
       - "5445:5432"
     volumes:
       - ./infra/postgres/notifications-init.sql:/docker-entrypoint-initdb.d/001-notifications.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d notifications"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d notifications"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -111,15 +111,15 @@ services:
   postgres-integrations:
     image: postgres:16
     environment:
-      POSTGRES_USER: windsurf
-      POSTGRES_PASSWORD: windsurf
+      POSTGRES_USER: windly
+      POSTGRES_PASSWORD: windly
       POSTGRES_DB: integrations
     ports:
       - "5446:5432"
     volumes:
       - ./infra/postgres/common-init.sql:/docker-entrypoint-initdb.d/001-common.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U windsurf -d integrations"]
+      test: ["CMD-SHELL", "pg_isready -U windly -d integrations"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -258,7 +258,7 @@ services:
     environment:
       SPLUNK_START_ARGS: --accept-license
       SPLUNK_PASSWORD: Portfolio123!
-      SPLUNK_HEC_TOKEN: windsurf-hec-token
+      SPLUNK_HEC_TOKEN: windly-hec-token
     ports:
       - "8000:8000"
       - "8088:8088"
