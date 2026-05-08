@@ -43,11 +43,16 @@ http://localhost:8000.
 
 ## Example Flow
 
-1. Create a catalog item: `POST /catalog/items`.
-2. Set inventory: `POST /inventory/stock`.
-3. Place an order: `POST /orders`.
-4. Authorize payment: `POST /payments/authorizations`.
-5. Check event-driven side effects in notification and integration databases.
+1. Create a rentable and purchasable board: `POST /catalog/items`.
+2. Set board inventory: `POST /inventory/stock`.
+3. Create a board rental: `POST /rentals`.
+4. Place a purchase order: `POST /orders`.
+5. Authorize payment for the purchase order: `POST /payments/authorizations`.
+6. Check event-driven side effects in notification and integration databases.
+
+The Postman collection includes a ready board rental request for `BOARD-FREERIDE-145` from
+`2026-06-03` to `2026-06-10`. With a rental price of `17900` cents per day and quantity `1`,
+the expected rental total is `125300` cents and the agreement status is `CONFIRMED`.
 
 Postman collection: `postman/windsurfing-platform.postman_collection.json`.
 
