@@ -1,4 +1,3 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import { CATALOG_PATTERNS, DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
@@ -13,7 +12,8 @@ import {
   startTcpMicroservice,
 } from '../../testing/e2e/fakes';
 import { CatalogController } from '../src/catalog.controller';
-import { CatalogItemEntity } from '../src/catalog-item.entity';
+import type { CatalogItemEntity } from '../src/catalog-item.entity';
+import { CatalogItemsRepository } from '../src/catalog-items.repository';
 import { CatalogService, type CreateCatalogItemCommand } from '../src/catalog.service';
 
 describe('catalog-service e2e', () => {
@@ -30,7 +30,7 @@ describe('catalog-service e2e', () => {
         controllers: [CatalogController],
         providers: [
           CatalogService,
-          { provide: getRepositoryToken(CatalogItemEntity), useValue: repository },
+          { provide: CatalogItemsRepository, useValue: repository },
           { provide: EventStoreService, useValue: new FakeEventStore() },
           { provide: AmqpEventBusService, useValue: eventBus },
         ],

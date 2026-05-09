@@ -1,40 +1,49 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import type { TableDefinition } from '@windly/common/database/schema';
+import { DATABASE_TABLES } from '@windly/common/database/schema';
 
-@Entity({ name: 'rental_agreements' })
 export class RentalAgreementEntity {
-  @PrimaryColumn()
   rentalId: string;
 
-  @Column()
   customerEmail: string;
 
-  @Column()
   productId: string;
 
-  @Column()
   quantity: number;
 
-  @Column({ type: 'date' })
   startsOn: Date;
 
-  @Column({ type: 'date' })
   endsOn: Date;
 
-  @Column()
   status: 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
 
-  @Column({ length: 3 })
   currency: string;
 
-  @Column()
   rentalPricePerDayCents: number;
 
-  @Column()
   totalAmountCents: number;
 
-  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt: Date;
 }
+
+export const rentalAgreementsTable: TableDefinition = {
+  name: DATABASE_TABLES.rentalAgreements,
+  createTable: (table, db) => {
+    table.string('rentalId').primary();
+    table.string('customerEmail').notNullable();
+    table.string('productId').notNullable();
+    table.integer('quantity').notNullable();
+    table.date('startsOn').notNullable();
+    table.date('endsOn').notNullable();
+    table.string('status').notNullable();
+    table.string('currency', 3).notNullable();
+    table.integer('rentalPricePerDayCents').notNullable();
+    table.integer('totalAmountCents').notNullable();
+    table.timestamp('createdAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+    table.timestamp('updatedAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+
+    table.index(['customerEmail']);
+    table.index(['productId', 'startsOn', 'endsOn']);
+  },
+};

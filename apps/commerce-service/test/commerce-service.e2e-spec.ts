@@ -1,4 +1,3 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import type { DomainEvent } from '@windly/common/events/domain-event';
@@ -24,8 +23,10 @@ import { CATALOG_CLIENT, INVENTORY_CLIENT } from '../src/client-tokens';
 import { CommerceController } from '../src/commerce.controller';
 import { CommerceEventSubscriber } from '../src/commerce-event.subscriber';
 import { CommerceService } from '../src/commerce.service';
-import { PurchaseOrderEntity } from '../src/purchase-order.entity';
-import { RentalAgreementEntity } from '../src/rental-agreement.entity';
+import type { PurchaseOrderEntity } from '../src/purchase-order.entity';
+import { PurchaseOrdersRepository } from '../src/purchase-orders.repository';
+import type { RentalAgreementEntity } from '../src/rental-agreement.entity';
+import { RentalAgreementsRepository } from '../src/rental-agreements.repository';
 
 describe('commerce-service e2e', () => {
   let started: StartedMicroservice | undefined;
@@ -40,8 +41,8 @@ describe('commerce-service e2e', () => {
         providers: [
           CommerceService,
           CommerceEventSubscriber,
-          { provide: getRepositoryToken(PurchaseOrderEntity), useValue: new InMemoryRepository('orderId') },
-          { provide: getRepositoryToken(RentalAgreementEntity), useValue: new InMemoryRepository('rentalId') },
+          { provide: PurchaseOrdersRepository, useValue: new InMemoryRepository('orderId') },
+          { provide: RentalAgreementsRepository, useValue: new InMemoryRepository('rentalId') },
           {
             provide: CATALOG_CLIENT,
             useValue: rpcClient((pattern, payload) => of(resolveCatalog(pattern, payload))),

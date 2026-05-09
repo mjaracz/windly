@@ -1,12 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { ok, RpcResult } from '@windly/common/messaging/rpc';
-import { Repository } from 'typeorm';
 import { PaymentRecordEntity } from './payment-record.entity';
+import { PaymentRecordsRepository } from './payment-records.repository';
 
 export interface AuthorizePaymentCommand {
   orderId: string;
@@ -18,8 +17,7 @@ export interface AuthorizePaymentCommand {
 @Injectable()
 export class PaymentService {
   constructor(
-    @InjectRepository(PaymentRecordEntity)
-    private readonly records: Repository<PaymentRecordEntity>,
+    private readonly records: PaymentRecordsRepository,
     private readonly events: EventStoreService,
     private readonly eventBus: AmqpEventBusService,
   ) {}

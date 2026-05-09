@@ -1,10 +1,10 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test } from '@nestjs/testing';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import type { DomainEvent } from '@windly/common/events/domain-event';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { FakeEventBus, InMemoryRepository } from '../../testing/e2e/fakes';
-import { IntegrationDispatchEntity } from '../src/integration-dispatch.entity';
+import type { IntegrationDispatchEntity } from '../src/integration-dispatch.entity';
+import { IntegrationDispatchRepository } from '../src/integration-dispatch.repository';
 import { IntegrationSubscriber } from '../src/integration.subscriber';
 import { OrderExportService } from '../src/order-export.service';
 import { SoapErpClient } from '../src/soap-erp.client';
@@ -17,7 +17,7 @@ describe('integration-service e2e', () => {
       providers: [
         IntegrationSubscriber,
         { provide: AmqpEventBusService, useValue: eventBus },
-        { provide: getRepositoryToken(IntegrationDispatchEntity), useValue: repository },
+        { provide: IntegrationDispatchRepository, useValue: repository },
         {
           provide: SoapErpClient,
           useValue: {

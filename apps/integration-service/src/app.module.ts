@@ -1,18 +1,17 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { createTypeOrmOptions } from '@windly/common/config/typeorm-options';
+import { KnexModule } from '@windly/common/database/knex.module';
 import { EventSourcingModule } from '@windly/common/events/event-sourcing.module';
-import { IntegrationDispatchEntity } from './integration-dispatch.entity';
+import { integrationDispatchesTable } from './integration-dispatch.entity';
+import { IntegrationDispatchRepository } from './integration-dispatch.repository';
 import { IntegrationSubscriber } from './integration.subscriber';
 import { OrderExportService } from './order-export.service';
 import { SoapErpClient } from './soap-erp.client';
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot(createTypeOrmOptions('integrations', [IntegrationDispatchEntity])),
-    TypeOrmModule.forFeature([IntegrationDispatchEntity]),
+    KnexModule.forRoot('integrations', [integrationDispatchesTable]),
     EventSourcingModule,
   ],
-  providers: [IntegrationSubscriber, OrderExportService, SoapErpClient],
+  providers: [IntegrationSubscriber, IntegrationDispatchRepository, OrderExportService, SoapErpClient],
 })
 export class AppModule {}

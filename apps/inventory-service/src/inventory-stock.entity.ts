@@ -1,19 +1,25 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import type { TableDefinition } from '@windly/common/database/schema';
+import { DATABASE_TABLES } from '@windly/common/database/schema';
 
-@Entity({ name: 'inventory_stock' })
 export class InventoryStockEntity {
-  @PrimaryColumn({ name: 'sku' })
   productId: string;
 
-  @Column({ default: 0 })
   availableUnits: number;
 
-  @Column({ default: 0 })
   reservedUnits: number;
 
-  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt: Date;
 }
+
+export const inventoryStockTable: TableDefinition = {
+  name: DATABASE_TABLES.inventoryStock,
+  createTable: (table, db) => {
+    table.string('sku').primary();
+    table.integer('availableUnits').notNullable().defaultTo(0);
+    table.integer('reservedUnits').notNullable().defaultTo(0);
+    table.timestamp('createdAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+    table.timestamp('updatedAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+  },
+};

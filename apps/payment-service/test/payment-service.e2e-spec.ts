@@ -1,4 +1,3 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import { DOMAIN_EVENTS, PAYMENT_PATTERNS } from '@windly/common/messaging/patterns';
@@ -13,7 +12,8 @@ import {
   startTcpMicroservice,
 } from '../../testing/e2e/fakes';
 import { PaymentController } from '../src/payment.controller';
-import { PaymentRecordEntity } from '../src/payment-record.entity';
+import type { PaymentRecordEntity } from '../src/payment-record.entity';
+import { PaymentRecordsRepository } from '../src/payment-records.repository';
 import { PaymentService } from '../src/payment.service';
 
 describe('payment-service e2e', () => {
@@ -28,7 +28,7 @@ describe('payment-service e2e', () => {
         controllers: [PaymentController],
         providers: [
           PaymentService,
-          { provide: getRepositoryToken(PaymentRecordEntity), useValue: new InMemoryRepository('paymentId') },
+          { provide: PaymentRecordsRepository, useValue: new InMemoryRepository('paymentId') },
           { provide: EventStoreService, useValue: new FakeEventStore() },
           { provide: AmqpEventBusService, useValue: eventBus },
         ],

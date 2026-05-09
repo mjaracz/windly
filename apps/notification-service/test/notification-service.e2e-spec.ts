@@ -1,4 +1,3 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test } from '@nestjs/testing';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import type { DomainEvent } from '@windly/common/events/domain-event';
@@ -7,7 +6,8 @@ import {
   FakeEventBus,
   InMemoryRepository,
 } from '../../testing/e2e/fakes';
-import { NotificationLogEntity } from '../src/notification-log.entity';
+import type { NotificationLogEntity } from '../src/notification-log.entity';
+import { NotificationLogRepository } from '../src/notification-log.repository';
 import { NotificationSubscriber } from '../src/notification.subscriber';
 
 describe('notification-service e2e', () => {
@@ -18,7 +18,7 @@ describe('notification-service e2e', () => {
       providers: [
         NotificationSubscriber,
         { provide: AmqpEventBusService, useValue: eventBus },
-        { provide: getRepositoryToken(NotificationLogEntity), useValue: repository },
+        { provide: NotificationLogRepository, useValue: repository },
       ],
     }).compile();
 
@@ -41,7 +41,7 @@ describe('notification-service e2e', () => {
       providers: [
         NotificationSubscriber,
         { provide: AmqpEventBusService, useValue: eventBus },
-        { provide: getRepositoryToken(NotificationLogEntity), useValue: repository },
+        { provide: NotificationLogRepository, useValue: repository },
       ],
     }).compile();
 

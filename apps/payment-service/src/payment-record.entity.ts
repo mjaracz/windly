@@ -1,25 +1,34 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn } from 'typeorm';
+import type { TableDefinition } from '@windly/common/database/schema';
+import { DATABASE_TABLES } from '@windly/common/database/schema';
 
-@Entity({ name: 'payment_records' })
 export class PaymentRecordEntity {
-  @PrimaryColumn()
   paymentId: string;
 
-  @Column()
   orderId: string;
 
-  @Column()
   amountCents: number;
 
-  @Column({ length: 3 })
   currency: string;
 
-  @Column()
   status: 'AUTHORIZED' | 'DECLINED';
 
-  @Column()
   providerReference: string;
 
-  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }
+
+export const paymentRecordsTable: TableDefinition = {
+  name: DATABASE_TABLES.paymentRecords,
+  createTable: (table, db) => {
+    table.string('paymentId').primary();
+    table.string('orderId').notNullable();
+    table.integer('amountCents').notNullable();
+    table.string('currency', 3).notNullable();
+    table.string('status').notNullable();
+    table.string('providerReference').notNullable();
+    table.timestamp('createdAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+
+    table.index(['orderId']);
+    table.index(['status', 'createdAt']);
+  },
+};

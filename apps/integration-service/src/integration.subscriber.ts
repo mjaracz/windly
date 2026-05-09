@@ -1,10 +1,8 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { DomainEvent } from '@windly/common/events/domain-event';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
-import { Repository } from 'typeorm';
-import { IntegrationDispatchEntity } from './integration-dispatch.entity';
+import { IntegrationDispatchRepository } from './integration-dispatch.repository';
 import { OrderExportService } from './order-export.service';
 import { SoapErpClient } from './soap-erp.client';
 
@@ -14,8 +12,7 @@ export class IntegrationSubscriber implements OnModuleInit {
     private readonly eventBus: AmqpEventBusService,
     private readonly soapErp: SoapErpClient,
     private readonly exports: OrderExportService,
-    @InjectRepository(IntegrationDispatchEntity)
-    private readonly dispatches: Repository<IntegrationDispatchEntity>,
+    private readonly dispatches: IntegrationDispatchRepository,
   ) {}
 
   async onModuleInit(): Promise<void> {

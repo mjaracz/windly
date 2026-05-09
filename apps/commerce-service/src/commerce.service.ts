@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import {
@@ -11,10 +10,11 @@ import {
 } from '@windly/common/messaging/patterns';
 import { fail, ok, RpcResult } from '@windly/common/messaging/rpc';
 import { firstValueFrom } from 'rxjs';
-import { Repository } from 'typeorm';
 import { CATALOG_CLIENT, INVENTORY_CLIENT } from './client-tokens';
 import { PurchaseOrderEntity, PurchaseOrderLine } from './purchase-order.entity';
+import { PurchaseOrdersRepository } from './purchase-orders.repository';
 import { RentalAgreementEntity } from './rental-agreement.entity';
+import { RentalAgreementsRepository } from './rental-agreements.repository';
 
 interface CatalogItemProjection {
   productId: string;
@@ -45,10 +45,8 @@ export interface CreateRentalCommand {
 @Injectable()
 export class CommerceService {
   constructor(
-    @InjectRepository(PurchaseOrderEntity)
-    private readonly orders: Repository<PurchaseOrderEntity>,
-    @InjectRepository(RentalAgreementEntity)
-    private readonly rentals: Repository<RentalAgreementEntity>,
+    private readonly orders: PurchaseOrdersRepository,
+    private readonly rentals: RentalAgreementsRepository,
     @Inject(CATALOG_CLIENT)
     private readonly catalogClient: ClientProxy,
     @Inject(INVENTORY_CLIENT)

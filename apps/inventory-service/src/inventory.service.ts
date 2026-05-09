@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { fail, ok, RpcResult } from '@windly/common/messaging/rpc';
-import { Repository } from 'typeorm';
 import { InventoryStockEntity } from './inventory-stock.entity';
+import { InventoryStockRepository } from './inventory-stock.repository';
 
 export interface AdjustStockCommand {
   productId: string;
@@ -22,8 +21,7 @@ export interface ReserveStockCommand {
 @Injectable()
 export class InventoryService {
   constructor(
-    @InjectRepository(InventoryStockEntity)
-    private readonly stocks: Repository<InventoryStockEntity>,
+    private readonly stocks: InventoryStockRepository,
     private readonly events: EventStoreService,
     private readonly eventBus: AmqpEventBusService,
   ) {}

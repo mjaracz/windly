@@ -1,37 +1,45 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import type { TableDefinition } from '@windly/common/database/schema';
+import { DATABASE_TABLES } from '@windly/common/database/schema';
 
-@Entity({ name: 'catalog_items' })
 export class CatalogItemEntity {
-  @PrimaryColumn({ name: 'sku' })
   productId: string;
 
-  @Column()
   name: string;
 
-  @Column({ default: '' })
   description: string;
 
-  @Column()
   category: string;
 
-  @Column()
   purchasePriceCents: number;
 
-  @Column()
   rentalPricePerDayCents: number;
 
-  @Column({ length: 3 })
   currency: string;
 
-  @Column()
   rentable: boolean;
 
-  @Column()
   purchasable: boolean;
 
-  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt: Date;
 }
+
+export const catalogItemsTable: TableDefinition = {
+  name: DATABASE_TABLES.catalogItems,
+  createTable: (table, db) => {
+    table.string('sku').primary();
+    table.string('name').notNullable();
+    table.text('description').notNullable().defaultTo('');
+    table.string('category').notNullable();
+    table.integer('purchasePriceCents').notNullable();
+    table.integer('rentalPricePerDayCents').notNullable();
+    table.string('currency', 3).notNullable();
+    table.boolean('rentable').notNullable();
+    table.boolean('purchasable').notNullable();
+    table.timestamp('createdAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+    table.timestamp('updatedAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+
+    table.index(['category', 'name']);
+  },
+};

@@ -1,19 +1,18 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { createTypeOrmOptions } from '@windly/common/config/typeorm-options';
+import { KnexModule } from '@windly/common/database/knex.module';
 import { EventSourcingModule } from '@windly/common/events/event-sourcing.module';
 import { InventoryController } from './inventory.controller';
-import { InventoryStockEntity } from './inventory-stock.entity';
+import { inventoryStockTable } from './inventory-stock.entity';
+import { InventoryStockRepository } from './inventory-stock.repository';
 import { InventoryEventSubscriber } from './inventory-event.subscriber';
 import { InventoryService } from './inventory.service';
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot(createTypeOrmOptions('inventory', [InventoryStockEntity])),
-    TypeOrmModule.forFeature([InventoryStockEntity]),
+    KnexModule.forRoot('inventory', [inventoryStockTable]),
     EventSourcingModule,
   ],
   controllers: [InventoryController],
-  providers: [InventoryService, InventoryEventSubscriber],
+  providers: [InventoryService, InventoryEventSubscriber, InventoryStockRepository],
 })
 export class AppModule {}

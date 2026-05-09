@@ -1,28 +1,37 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import type { TableDefinition } from '@windly/common/database/schema';
+import { DATABASE_TABLES } from '@windly/common/database/schema';
 
-@Entity({ name: 'notification_log' })
 export class NotificationLogEntity {
-  @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
   eventId: string;
 
-  @Column()
   eventType: string;
 
-  @Column()
   channel: 'EMAIL' | 'OPS';
 
-  @Column()
   recipient: string;
 
-  @Column()
   status: 'QUEUED';
 
-  @Column({ type: 'jsonb' })
   payload: Record<string, unknown>;
 
-  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }
+
+export const notificationLogTable: TableDefinition = {
+  name: DATABASE_TABLES.notificationLog,
+  createTable: (table, db) => {
+    table.uuid('id').primary();
+    table.string('eventId').notNullable();
+    table.string('eventType').notNullable();
+    table.string('channel').notNullable();
+    table.string('recipient').notNullable();
+    table.string('status').notNullable();
+    table.jsonb('payload').notNullable();
+    table.timestamp('createdAt', { useTz: true }).notNullable().defaultTo(db.fn.now());
+
+    table.index(['eventId']);
+    table.index(['recipient', 'createdAt']);
+  },
+};

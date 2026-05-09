@@ -1,16 +1,15 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { createTypeOrmOptions } from '@windly/common/config/typeorm-options';
+import { KnexModule } from '@windly/common/database/knex.module';
 import { EventSourcingModule } from '@windly/common/events/event-sourcing.module';
-import { NotificationLogEntity } from './notification-log.entity';
+import { notificationLogTable } from './notification-log.entity';
+import { NotificationLogRepository } from './notification-log.repository';
 import { NotificationSubscriber } from './notification.subscriber';
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot(createTypeOrmOptions('notifications', [NotificationLogEntity])),
-    TypeOrmModule.forFeature([NotificationLogEntity]),
+    KnexModule.forRoot('notifications', [notificationLogTable]),
     EventSourcingModule,
   ],
-  providers: [NotificationSubscriber],
+  providers: [NotificationSubscriber, NotificationLogRepository],
 })
 export class AppModule {}

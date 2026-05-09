@@ -1,9 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { DomainEvent } from '@windly/common/events/domain-event';
-import { Repository } from 'typeorm';
-import { NotificationLogEntity } from './notification-log.entity';
+import { NotificationLogRepository } from './notification-log.repository';
 
 @Injectable()
 export class NotificationSubscriber implements OnModuleInit {
@@ -11,8 +9,7 @@ export class NotificationSubscriber implements OnModuleInit {
 
   constructor(
     private readonly eventBus: AmqpEventBusService,
-    @InjectRepository(NotificationLogEntity)
-    private readonly notifications: Repository<NotificationLogEntity>,
+    private readonly notifications: NotificationLogRepository,
   ) {}
 
   async onModuleInit(): Promise<void> {

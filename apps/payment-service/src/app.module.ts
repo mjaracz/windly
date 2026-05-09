@@ -1,18 +1,17 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { createTypeOrmOptions } from '@windly/common/config/typeorm-options';
+import { KnexModule } from '@windly/common/database/knex.module';
 import { EventSourcingModule } from '@windly/common/events/event-sourcing.module';
 import { PaymentController } from './payment.controller';
-import { PaymentRecordEntity } from './payment-record.entity';
+import { paymentRecordsTable } from './payment-record.entity';
+import { PaymentRecordsRepository } from './payment-records.repository';
 import { PaymentService } from './payment.service';
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot(createTypeOrmOptions('payments', [PaymentRecordEntity])),
-    TypeOrmModule.forFeature([PaymentRecordEntity]),
+    KnexModule.forRoot('payments', [paymentRecordsTable]),
     EventSourcingModule,
   ],
   controllers: [PaymentController],
-  providers: [PaymentService],
+  providers: [PaymentService, PaymentRecordsRepository],
 })
 export class AppModule {}

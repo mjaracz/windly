@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import { fail, ok, RpcResult } from '@windly/common/messaging/rpc';
-import { Repository } from 'typeorm';
 import { CatalogItemEntity } from './catalog-item.entity';
+import { CatalogItemsRepository } from './catalog-items.repository';
 
 export interface CreateCatalogItemCommand {
   productId: string;
@@ -22,8 +21,7 @@ export interface CreateCatalogItemCommand {
 @Injectable()
 export class CatalogService {
   constructor(
-    @InjectRepository(CatalogItemEntity)
-    private readonly items: Repository<CatalogItemEntity>,
+    private readonly items: CatalogItemsRepository,
     private readonly events: EventStoreService,
     private readonly eventBus: AmqpEventBusService,
   ) {}

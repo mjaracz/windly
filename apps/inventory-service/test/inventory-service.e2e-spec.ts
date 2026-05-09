@@ -1,4 +1,3 @@
-import { getRepositoryToken } from '@nestjs/typeorm';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import { EventStoreService } from '@windly/common/events/event-store.service';
 import type { DomainEvent } from '@windly/common/events/domain-event';
@@ -15,7 +14,8 @@ import {
 } from '../../testing/e2e/fakes';
 import { InventoryController } from '../src/inventory.controller';
 import { InventoryEventSubscriber } from '../src/inventory-event.subscriber';
-import { InventoryStockEntity } from '../src/inventory-stock.entity';
+import type { InventoryStockEntity } from '../src/inventory-stock.entity';
+import { InventoryStockRepository } from '../src/inventory-stock.repository';
 import { InventoryService } from '../src/inventory.service';
 
 describe('inventory-service e2e', () => {
@@ -31,7 +31,7 @@ describe('inventory-service e2e', () => {
         providers: [
           InventoryService,
           InventoryEventSubscriber,
-          { provide: getRepositoryToken(InventoryStockEntity), useValue: new InMemoryRepository('productId') },
+          { provide: InventoryStockRepository, useValue: new InMemoryRepository('productId') },
           { provide: EventStoreService, useValue: new FakeEventStore() },
           { provide: AmqpEventBusService, useValue: eventBus },
         ],

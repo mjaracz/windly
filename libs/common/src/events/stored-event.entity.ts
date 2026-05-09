@@ -1,33 +1,40 @@
-import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
+import type { TableDefinition } from '../database/schema';
+import { DATABASE_TABLES } from '../database/schema';
 
-@Entity({ name: 'event_store' })
-@Index(['aggregateType', 'aggregateId', 'version'], { unique: true })
-@Index(['type', 'occurredAt'])
 export class StoredEventEntity {
-  @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ unique: true })
   eventId: string;
 
-  @Column()
   type: string;
 
-  @Column()
   aggregateId: string;
 
-  @Column()
   aggregateType: string;
 
-  @Column()
   version: number;
 
-  @Column({ type: 'jsonb' })
   payload: Record<string, unknown>;
 
-  @Column({ type: 'jsonb', default: {} })
   metadata: Record<string, unknown>;
 
-  @Column({ type: 'timestamptz' })
   occurredAt: Date;
 }
+
+export const storedEventsTable: TableDefinition = {
+  name: DATABASE_TABLES.eventStore,
+  createTable: (table, db) => {
+    table.uuid('id').primary();
+    table.string('eventId').notNullable().unique();
+    table.string('type').notNullable();
+    table.string('aggregateId').notNullable();
+    table.string('aggregateType').notNullable();
+    table.integer('version').notNullable();
+    table.jsonb('payload').notNullable();
+    table.jsonb('metadata').notNullable().defaultTo(db.raw("'{}'::jsonb"));
+    table.timestamp('occurredAt', { useTz: true }).notNullable();
+
+    table.unique(['aggregateType', 'aggregateId', 'version']);
+    table.index(['type', 'occurredAt']);
+  },
+};

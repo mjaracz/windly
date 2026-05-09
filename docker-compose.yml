@@ -6,7 +6,7 @@ x-app-env: &app-env
   AMQP_EVENT_EXCHANGE: windly.events
   DB_USERNAME: windly
   DB_PASSWORD: windly
-  TYPEORM_SYNC: "true"
+  KNEX_SYNC: "true"
   AWS_REGION: eu-central-1
 
 x-worker-depends: &worker-depends
