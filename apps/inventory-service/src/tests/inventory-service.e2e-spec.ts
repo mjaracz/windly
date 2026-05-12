@@ -12,11 +12,11 @@ import {
   InMemoryRepository,
   type StartedMicroservice,
   startTcpMicroservice,
-} from '../../testing/e2e/fakes';
-import { InventoryController } from '../src/inventory.controller';
-import { InventoryEventSubscriber } from '../src/inventory-event.subscriber';
-import { InventoryStockEntity } from '../src/inventory-stock.entity';
-import { InventoryService } from '../src/inventory.service';
+} from '../../../testing/src/tests/e2e-fakes';
+import { InventoryController } from '../inventory.controller';
+import { InventoryEventSubscriber } from '../inventory-event.subscriber';
+import { InventoryStockEntity } from '../inventory-stock.entity';
+import { InventoryService } from '../inventory.service';
 
 describe('inventory-service e2e', () => {
   let started: StartedMicroservice | undefined;

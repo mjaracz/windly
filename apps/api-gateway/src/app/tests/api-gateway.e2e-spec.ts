@@ -6,8 +6,8 @@ import {
   COMMERCE_CLIENT,
   INVENTORY_CLIENT,
   PAYMENT_CLIENT,
-} from '../src/client-tokens';
-import { AppModule } from '../src/app.module';
+} from '../../client-tokens';
+import { AppModule } from '../../app.module';
 import {
   CATALOG_PATTERNS,
   CATALOG_QUEUE,
@@ -23,7 +23,7 @@ import { fail, ok } from '@windly/common/messaging/rpc';
 import { NEVER, of } from 'rxjs';
 import request from 'supertest';
 import type { Response } from 'supertest';
-import { configureApiGatewayApp } from '../src/configure-app';
+import { configureApiGatewayApp } from '../../configure-app';
 import { sendRpc } from '@windly/common/messaging/send-rpc';
 
 describe('api-gateway e2e', () => {

@@ -11,10 +11,10 @@ import {
   InMemoryRepository,
   type StartedMicroservice,
   startTcpMicroservice,
-} from '../../testing/e2e/fakes';
-import { PaymentController } from '../src/payment.controller';
-import { PaymentRecordEntity } from '../src/payment-record.entity';
-import { PaymentService } from '../src/payment.service';
+} from '../../../testing/src/tests/e2e-fakes';
+import { PaymentController } from '../payment.controller';
+import { PaymentRecordEntity } from '../payment-record.entity';
+import { PaymentService } from '../payment.service';
 
 describe('payment-service e2e', () => {
   let started: StartedMicroservice | undefined;

@@ -6,9 +6,9 @@ import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
 import {
   FakeEventBus,
   InMemoryRepository,
-} from '../../testing/e2e/fakes';
-import { NotificationLogEntity } from '../src/notification-log.entity';
-import { NotificationSubscriber } from '../src/notification.subscriber';
+} from '../../../testing/src/tests/e2e-fakes';
+import { NotificationLogEntity } from '../notification-log.entity';
+import { NotificationSubscriber } from '../notification.subscriber';
 
 describe('notification-service e2e', () => {
   it('queues customer notifications from commerce events', async () => {

@@ -3,11 +3,11 @@ import { Test } from '@nestjs/testing';
 import { AmqpEventBusService } from '@windly/common/amqp/amqp-event-bus.service';
 import type { DomainEvent } from '@windly/common/events/domain-event';
 import { DOMAIN_EVENTS } from '@windly/common/messaging/patterns';
-import { FakeEventBus, InMemoryRepository } from '../../testing/e2e/fakes';
-import { IntegrationDispatchEntity } from '../src/integration-dispatch.entity';
-import { IntegrationSubscriber } from '../src/integration.subscriber';
-import { OrderExportService } from '../src/order-export.service';
-import { SoapErpClient } from '../src/soap-erp.client';
+import { FakeEventBus, InMemoryRepository } from '../../../testing/src/tests/e2e-fakes';
+import { IntegrationDispatchEntity } from '../integration-dispatch.entity';
+import { IntegrationSubscriber } from '../integration.subscriber';
+import { OrderExportService } from '../order-export.service';
+import { SoapErpClient } from '../soap-erp.client';
 
 describe('integration-service e2e', () => {
   it('dispatches commerce order events to SOAP ERP and S3 export adapters', async () => {

@@ -11,10 +11,10 @@ import {
   InMemoryRepository,
   type StartedMicroservice,
   startTcpMicroservice,
-} from '../../testing/e2e/fakes';
-import { CatalogController } from '../src/catalog.controller';
-import { CatalogItemEntity } from '../src/catalog-item.entity';
-import { CatalogService, type CreateCatalogItemCommand } from '../src/catalog.service';
+} from '../../../testing/src/tests/e2e-fakes';
+import { CatalogController } from '../catalog.controller';
+import { CatalogItemEntity } from '../catalog-item.entity';
+import { CatalogService, type CreateCatalogItemCommand } from '../catalog.service';
 
 describe('catalog-service e2e', () => {
   let started: StartedMicroservice | undefined;

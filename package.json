@@ -12,6 +12,7 @@
     "lint": "eslint \"{apps,libs}/**/*.ts\"",
     "lint:fix": "eslint \"{apps,libs}/**/*.ts\" --fix",
     "format": "prettier --write \"**/*.{ts,json,md,yml,yaml,tf}\"",
+    "test:unit": "jest --config jest.config.js --runInBand",
     "test:e2e": "jest --config jest-e2e.config.js --runInBand",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "start:api-gateway": "node dist/apps/api-gateway/src/main.js",

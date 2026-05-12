@@ -19,13 +19,13 @@ import {
   rpcClient,
   type StartedMicroservice,
   startTcpMicroservice,
-} from '../../testing/e2e/fakes';
-import { CATALOG_CLIENT, INVENTORY_CLIENT } from '../src/client-tokens';
-import { CommerceController } from '../src/commerce.controller';
-import { CommerceEventSubscriber } from '../src/commerce-event.subscriber';
-import { CommerceService } from '../src/commerce.service';
-import { PurchaseOrderEntity } from '../src/purchase-order.entity';
-import { RentalAgreementEntity } from '../src/rental-agreement.entity';
+} from '../../../testing/src/tests/e2e-fakes';
+import { CATALOG_CLIENT, INVENTORY_CLIENT } from '../client-tokens';
+import { CommerceController } from '../commerce.controller';
+import { CommerceEventSubscriber } from '../commerce-event.subscriber';
+import { CommerceService } from '../commerce.service';
+import { PurchaseOrderEntity } from '../purchase-order.entity';
+import { RentalAgreementEntity } from '../rental-agreement.entity';
 
 describe('commerce-service e2e', () => {
   let started: StartedMicroservice | undefined;
